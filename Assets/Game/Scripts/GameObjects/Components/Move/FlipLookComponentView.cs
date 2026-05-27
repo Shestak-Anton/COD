@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game
 {
-    public sealed class ScaleLookAtComponentView : MonoBehaviour
+    public sealed class FlipLookComponentView : MonoBehaviour
     {
         private MoveRequestComponent _moveRequestComponent;
 
@@ -12,12 +12,12 @@ namespace Game
         {
             _initialX = transform.localScale.x;
             _moveRequestComponent = GetComponentInParent<MoveRequestComponent>();
-            _moveRequestComponent.OnMoved += OnMoveDirection;
+            _moveRequestComponent.OnAction += OnMoveDirection;
         }
 
         private void OnDisable()
         {
-            _moveRequestComponent.OnMoved -= OnMoveDirection;
+            _moveRequestComponent.OnAction -= OnMoveDirection;
         }
 
         private void OnMoveDirection(Vector3 direction)

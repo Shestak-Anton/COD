@@ -12,6 +12,6 @@ namespace Game
 
         private void Awake() => _moveRequestComponent = GetComponentInParent<MoveRequestComponent>();
         
-        private void Update() => _animator.SetBool(IsMoving, _moveRequestComponent.IsMoving);
+        private void Update() => _animator.SetBool(IsMoving, _moveRequestComponent.IsInAction);
     }
 }

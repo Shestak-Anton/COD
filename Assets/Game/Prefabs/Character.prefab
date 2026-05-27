@@ -16,6 +16,10 @@ GameObject:
   - component: {fileID: 1242377450158799097}
   - component: {fileID: 1682766073062008244}
   - component: {fileID: 2245097925783121244}
+  - component: {fileID: 7008779749553667119}
+  - component: {fileID: 3672548195155306146}
+  - component: {fileID: 4863228276385682060}
+  - component: {fileID: 727592918690040866}
   m_Layer: 9
   m_Name: Character
   m_TagString: Character
@@ -155,7 +159,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610dfde035b14775924e42428e272da6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MoveRequestComponent
-  _moveDuration: 0.1
+  _delay: 0
+  _cooldown: 0
 --- !u!114 &1242377450158799097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +203,60 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   _groundDistance: 0.15
+--- !u!114 &7008779749553667119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b13fd9c597e48fe98ed26543006a7bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.JumpRequestComponent
+  _delay: 0.05
+  _cooldown: 0.25
+--- !u!114 &3672548195155306146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3065419435a46faa5655720f45004a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.JumpComponent
+  _rigidbody: {fileID: 2743180993930163208}
+  _force: 12
+--- !u!114 &4863228276385682060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7246bdb0d9af44fa945f8bed8138ba95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.HealthComponent
+  _maxHealth: 5
+--- !u!114 &727592918690040866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c0ce319cc24d6288d7b7baf54561a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveComponentView
+  _animator: {fileID: 5219259647563851570}
 --- !u!1 &3661016561165312903
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,6 +270,7 @@ GameObject:
   - component: {fileID: 6175613756008530451}
   - component: {fileID: 1491126020397748686}
   - component: {fileID: 1458803459904948798}
+  - component: {fileID: 5330084481636357781}
   m_Layer: 0
   m_Name: <Renderer>
   m_TagString: Untagged
@@ -301,6 +361,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac99ae0fe0b441b9af829cacb9d2b3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.DirectionComponentView
+--- !u!114 &5330084481636357781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661016561165312903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d253e0df80b645b69c8140c221f12db2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.TakeDamageComponentView
+  _takeDamageColorComponent: {fileID: 4213341860267575370}
 --- !u!1 &5819280079658823916
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,6 +445,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1684026008992938362}
+  - component: {fileID: 2483485793584823921}
   m_Layer: 9
   m_Name: <VFX>
   m_TagString: Untagged
@@ -396,6 +470,19 @@ Transform:
   - {fileID: 1299641981600869588}
   m_Father: {fileID: 1040288790560490883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2483485793584823921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6734520948647433204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4aed0f859f42f19b424842f32e784c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
+  _rigidbody: {fileID: 2743180993930163208}
 --- !u!1 &7686709480564681426
 GameObject:
   m_ObjectHideFlags: 0
