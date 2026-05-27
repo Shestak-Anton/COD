@@ -2,12 +2,13 @@ using UnityEngine;
 
 namespace Game
 {
-    public sealed class JumpComponent : MonoBehaviour
+    public sealed class ImpulseComponent : MonoBehaviour
     {
         [SerializeField] private Rigidbody2D _rigidbody;
         [SerializeField] private float _force;
 
-        public void Jump(Vector3 direction)
+        // todo forces by axes
+        public void ApplyImpulse(Vector3 direction)
         {
             var velocity = _rigidbody.linearVelocity;
             velocity.y = 0f;

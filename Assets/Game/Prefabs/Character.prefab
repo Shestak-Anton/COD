@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 3672548195155306146}
   - component: {fileID: 4863228276385682060}
   - component: {fileID: 727592918690040866}
+  - component: {fileID: 6484319706301693743}
+  - component: {fileID: 5480871899531306847}
   m_Layer: 9
   m_Name: Character
   m_TagString: Character
@@ -257,6 +259,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MoveComponentView
   _animator: {fileID: 5219259647563851570}
+--- !u!114 &6484319706301693743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55a05ed86f364827a27975cbc59c4465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackRequestComponent
+  _delay: 0.15
+  _cooldown: 0.35
+--- !u!114 &5480871899531306847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63d26c07d49e4625b88cd71373f29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponent
+  _trigger: {fileID: 8311225633371948360}
 --- !u!1 &3661016561165312903
 GameObject:
   m_ObjectHideFlags: 0
@@ -271,6 +300,9 @@ GameObject:
   - component: {fileID: 1491126020397748686}
   - component: {fileID: 1458803459904948798}
   - component: {fileID: 5330084481636357781}
+  - component: {fileID: 507520592094464409}
+  - component: {fileID: 2251442529085424818}
+  - component: {fileID: 8977900140731750975}
   m_Layer: 0
   m_Name: <Renderer>
   m_TagString: Untagged
@@ -374,6 +406,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.TakeDamageComponentView
   _takeDamageColorComponent: {fileID: 4213341860267575370}
+--- !u!114 &507520592094464409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661016561165312903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b04df929236442591bf4319c59c7703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponentView
+  _animator: {fileID: 5219259647563851570}
+  _particleSystem: {fileID: 6138593199860099477}
+--- !u!114 &2251442529085424818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661016561165312903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bd8ed7bbf274eea99360b8b879f3cb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.LookComponent
+--- !u!114 &8977900140731750975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661016561165312903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4aed0f859f42f19b424842f32e784c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
+  _rigidbody: {fileID: 2743180993930163208}
 --- !u!1 &5819280079658823916
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,6 +454,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5562747507276943726}
+  - component: {fileID: 8311225633371948360}
+  - component: {fileID: 8825284000452929992}
   m_Layer: 0
   m_Name: <AttackPoint>
   m_TagString: Untagged
@@ -405,6 +478,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7253450456020995594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8311225633371948360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5819280079658823916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53bd3481cde748c6a96e2417a23b6532, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.TriggerComponent
+--- !u!58 &8825284000452929992
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5819280079658823916}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.29
 --- !u!1 &6597403233395073412
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,7 +566,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1684026008992938362}
-  - component: {fileID: 2483485793584823921}
+  - component: {fileID: 5861471758700399907}
+  - component: {fileID: 7005624990167738203}
   m_Layer: 9
   m_Name: <VFX>
   m_TagString: Untagged
@@ -470,7 +592,7 @@ Transform:
   - {fileID: 1299641981600869588}
   m_Father: {fileID: 1040288790560490883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2483485793584823921
+--- !u!114 &5861471758700399907
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -479,10 +601,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 6734520948647433204}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da4aed0f859f42f19b424842f32e784c, type: 3}
+  m_Script: {fileID: 11500000, guid: 7bd8ed7bbf274eea99360b8b879f3cb5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
-  _rigidbody: {fileID: 2743180993930163208}
+  m_EditorClassIdentifier: Assembly-CSharp::Game.LookComponent
+--- !u!114 &7005624990167738203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6734520948647433204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac99ae0fe0b441b9af829cacb9d2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.LookToMoveComponentView
 --- !u!1 &7686709480564681426
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,5 +1074,10 @@ PrefabInstance:
 --- !u!4 &2991532792100163837 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4823954802106919652, guid: 60381d00924494e648907d7c3a3e3fe5, type: 3}
+  m_PrefabInstance: {fileID: 7743427654846478873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6138593199860099477 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4487423136320803724, guid: 60381d00924494e648907d7c3a3e3fe5, type: 3}
   m_PrefabInstance: {fileID: 7743427654846478873}
   m_PrefabAsset: {fileID: 0}

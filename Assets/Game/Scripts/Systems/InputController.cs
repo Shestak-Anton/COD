@@ -1,3 +1,4 @@
+using Game.Attack;
 using UnityEngine;
 
 namespace Game.Scripts.Systems
@@ -8,11 +9,13 @@ namespace Game.Scripts.Systems
 
         private MoveRequestComponent _moveRequestComponent;
         private JumpRequestComponent _jumpRequestComponent;
+        private AttackRequestComponent _attackRequestComponent;
 
         private void Awake()
         {
             _moveRequestComponent = _character.GetComponent<MoveRequestComponent>();
             _jumpRequestComponent = _character.GetComponent<JumpRequestComponent>();
+            _attackRequestComponent = _character.GetComponent<AttackRequestComponent>();
         }
 
         private void Update()
@@ -23,7 +26,14 @@ namespace Game.Scripts.Systems
 
             if (Input.GetKey(KeyCode.Space))
             {
+                //todo
                 _jumpRequestComponent.Action(Vector3.up);
+            }
+
+            if (Input.GetKey(KeyCode.Mouse0))
+            {
+                //todo
+                _attackRequestComponent.Action();
             }
         }
     }

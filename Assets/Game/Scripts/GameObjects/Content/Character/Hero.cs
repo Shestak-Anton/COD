@@ -1,22 +1,27 @@
+using Game.Attack;
 using UnityEngine;
 
 namespace Game.Scripts.GameObjects.Content.Character
 {
     [RequireComponent(typeof(GroundedComponent))]
     [RequireComponent(typeof(MoveRequestComponent), typeof(MoveTransformComponent))]
-    [RequireComponent(typeof(JumpRequestComponent), typeof(JumpComponent))]
+    [RequireComponent(typeof(JumpRequestComponent), typeof(ImpulseComponent))]
     [RequireComponent(typeof(HealthComponent))]
+    [RequireComponent(typeof(AttackRequestComponent), typeof(AttackComponent))]
     public sealed class Hero : MonoBehaviour
     {
         private MoveRequestComponent _moveRequestComponent;
         private MoveTransformComponent _moveTransformComponent;
 
         private JumpRequestComponent _jumpRequestComponent;
-        private JumpComponent _jumpComponent;
+        private ImpulseComponent _impulseComponent;
 
         private GroundedComponent _groundedComponent;
 
         private HealthComponent _healthComponent;
+
+        private AttackRequestComponent _attackRequestComponent;
+        private AttackComponent _attackComponent;
 
         private void Awake()
         {
@@ -30,18 +35,27 @@ namespace Game.Scripts.GameObjects.Content.Character
             _jumpRequestComponent = GetComponent<JumpRequestComponent>();
             _jumpRequestComponent.SetAction(Jump);
             _jumpRequestComponent.SetCondition(JumpCondition);
-            _jumpComponent = GetComponent<JumpComponent>();
+            _impulseComponent = GetComponent<ImpulseComponent>();
 
             _healthComponent = GetComponent<HealthComponent>();
+
+            _attackRequestComponent = GetComponent<AttackRequestComponent>();
+            _attackRequestComponent.SetAction(Attack);
+            _attackRequestComponent.SetCondition(AttackCondition);
+            _attackComponent = GetComponent<AttackComponent>();
         }
 
         private void Move(Vector3 direction) => _moveTransformComponent.Move(direction);
 
         private bool MoveCondition() => _healthComponent.IsAlive;
 
-        private void Jump(Vector3 direction) => _jumpComponent.Jump(direction);
+        private void Jump(Vector3 direction) => _impulseComponent.ApplyImpulse(direction);
 
         private bool JumpCondition() => _groundedComponent.IsGrounded &&
                                         _healthComponent.IsAlive;
+
+        private void Attack() => _attackComponent.Attack();
+
+        private bool AttackCondition() => _healthComponent.IsAlive;
     }
 }
