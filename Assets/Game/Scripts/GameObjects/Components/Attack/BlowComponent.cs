@@ -2,9 +2,10 @@ using UnityEngine;
 
 namespace Game.Attack
 {
-    public sealed class AttackComponent : MonoBehaviour
+    public sealed class BlowComponent : MonoBehaviour
     {
         [SerializeField] private TriggerComponent _trigger;
+        [SerializeField] private Vector2 _forces = Vector2.one;
 
         private ImpulseComponent _target;
 
@@ -15,6 +16,8 @@ namespace Game.Attack
 
         private void OnCollide(Collider2D col) => _target = col.GetComponent<ImpulseComponent>();
 
-        public void Attack() => _target?.ApplyImpulse((_target.transform.position - transform.position).normalized);
+        public void Attack() => _target?.ApplyImpulse(
+            (_target.transform.position - transform.position).normalized * _forces
+        );
     }
 }

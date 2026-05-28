@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 727592918690040866}
   - component: {fileID: 6484319706301693743}
   - component: {fileID: 5480871899531306847}
+  - component: {fileID: 5634531287835396603}
   m_Layer: 9
   m_Name: Character
   m_TagString: Character
@@ -232,7 +233,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.JumpComponent
   _rigidbody: {fileID: 2743180993930163208}
-  _force: 12
 --- !u!114 &4863228276385682060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,6 +286,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponent
   _trigger: {fileID: 8311225633371948360}
+  _forces: {x: 10, y: 2}
+--- !u!114 &5634531287835396603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b39f963eb40d4d9b8a2dd60b4dde1052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.JumpComponent
+  _impulse: {fileID: 3672548195155306146}
+  _force: 12
 --- !u!1 &3661016561165312903
 GameObject:
   m_ObjectHideFlags: 0
