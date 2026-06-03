@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1040288790560490883}
+  - component: {fileID: 1682766073062008244}
   - component: {fileID: 2743180993930163208}
   - component: {fileID: 4375523871547856432}
   - component: {fileID: 9080652144006767103}
   - component: {fileID: 2273510007206408220}
   - component: {fileID: 1242377450158799097}
-  - component: {fileID: 1682766073062008244}
   - component: {fileID: 2245097925783121244}
   - component: {fileID: 7008779749553667119}
   - component: {fileID: 3672548195155306146}
@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 6484319706301693743}
   - component: {fileID: 5480871899531306847}
   - component: {fileID: 5634531287835396603}
+  - component: {fileID: 7029924836074367018}
   m_Layer: 9
   m_Name: Character
   m_TagString: Character
@@ -50,6 +51,20 @@ Transform:
   - {fileID: 924219655302976567}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1682766073062008244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ef1179c9a1a48a18f8382d7f6c58f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Character.Hero
+  _punchForces: {x: 10, y: 2}
+  _uppercutForces: {x: 1, y: 10}
 --- !u!50 &2743180993930163208
 Rigidbody2D:
   serializedVersion: 5
@@ -177,18 +192,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MoveTransformComponent
   _speed: 4.5
---- !u!114 &1682766073062008244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3322474405303096178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ef1179c9a1a48a18f8382d7f6c58f8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Character.Hero
 --- !u!114 &2245097925783121244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,7 +289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponent
   _trigger: {fileID: 8311225633371948360}
-  _forces: {x: 10, y: 2}
 --- !u!114 &5634531287835396603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,6 +303,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.JumpComponent
   _impulse: {fileID: 3672548195155306146}
   _force: 12
+--- !u!114 &7029924836074367018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec12d11959b54fa6bec9be79cafa9b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.UppercutAttackRequestComponent
+  _delay: 0.15
+  _cooldown: 0.35
 --- !u!1 &3661016561165312903
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,6 +334,7 @@ GameObject:
   - component: {fileID: 507520592094464409}
   - component: {fileID: 2251442529085424818}
   - component: {fileID: 8977900140731750975}
+  - component: {fileID: 6299817464091109954}
   m_Layer: 0
   m_Name: <Renderer>
   m_TagString: Untagged
@@ -460,6 +477,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
   _rigidbody: {fileID: 2743180993930163208}
+--- !u!114 &6299817464091109954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661016561165312903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c5d25c4f68048579f94939b163a2d32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.UppercutAttackComponentView
+  _animator: {fileID: 5219259647563851570}
+  _particleSystem: {fileID: 7825429286214371121}
 --- !u!1 &5819280079658823916
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1050,11 @@ PrefabInstance:
 --- !u!4 &1299641981600869588 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 503579625599552431, guid: 61cf5a93ddfbe4febab840f63ce65645, type: 3}
+  m_PrefabInstance: {fileID: 1509922481622574971}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7825429286214371121 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8677820784703594570, guid: 61cf5a93ddfbe4febab840f63ce65645, type: 3}
   m_PrefabInstance: {fileID: 1509922481622574971}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7743427654846478873

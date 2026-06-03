@@ -7,9 +7,13 @@ namespace Game.Scripts.GameObjects.Content.Character
     [RequireComponent(typeof(MoveRequestComponent), typeof(MoveTransformComponent))]
     [RequireComponent(typeof(JumpRequestComponent), typeof(JumpComponent))]
     [RequireComponent(typeof(HealthComponent))]
-    [RequireComponent(typeof(AttackRequestComponent), typeof(BlowComponent))]
+    [RequireComponent(typeof(PunchAttackRequestComponent), typeof(BlowComponent))]
+    [RequireComponent(typeof(UppercutAttackRequestComponent))]
     public sealed class Hero : MonoBehaviour
     {
+        [SerializeField] private Vector2 _punchForces = new(10f, 2f);
+        [SerializeField] private Vector2 _uppercutForces = new(1f, 10f);
+
         private MoveRequestComponent _moveRequestComponent;
         private MoveTransformComponent _moveTransformComponent;
 
@@ -20,7 +24,8 @@ namespace Game.Scripts.GameObjects.Content.Character
 
         private HealthComponent _healthComponent;
 
-        private AttackRequestComponent _attackRequestComponent;
+        private PunchAttackRequestComponent _punchAttackRequestComponent;
+        private UppercutAttackRequestComponent _uppercutAttackRequestComponent;
         private BlowComponent _blowComponent;
 
         private void Awake()
@@ -39,9 +44,12 @@ namespace Game.Scripts.GameObjects.Content.Character
 
             _healthComponent = GetComponent<HealthComponent>();
 
-            _attackRequestComponent = GetComponent<AttackRequestComponent>();
-            _attackRequestComponent.SetAction(Attack);
-            _attackRequestComponent.SetCondition(AttackCondition);
+            _punchAttackRequestComponent = GetComponent<PunchAttackRequestComponent>();
+            _punchAttackRequestComponent.SetAction(PunchAttack);
+            _punchAttackRequestComponent.SetCondition(PunchAttackCondition);
+            _uppercutAttackRequestComponent = GetComponent<UppercutAttackRequestComponent>();
+            _uppercutAttackRequestComponent.SetAction(UppercutAttack);
+            _uppercutAttackRequestComponent.SetCondition(UppercutAttackCondition);
             _blowComponent = GetComponent<BlowComponent>();
         }
 
@@ -54,8 +62,12 @@ namespace Game.Scripts.GameObjects.Content.Character
         private bool JumpCondition() => _groundedComponent.IsGrounded &&
                                         _healthComponent.IsAlive;
 
-        private void Attack() => _blowComponent.Attack();
+        private void PunchAttack() => _blowComponent.Attack(_punchForces);
 
-        private bool AttackCondition() => _healthComponent.IsAlive;
+        private bool PunchAttackCondition() => _healthComponent.IsAlive;
+
+        private void UppercutAttack() => _blowComponent.Attack(_uppercutForces);
+
+        private bool UppercutAttackCondition() => _healthComponent.IsAlive;
     }
 }

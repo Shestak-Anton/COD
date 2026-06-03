@@ -9,13 +9,15 @@ namespace Game.Scripts.Systems
 
         private MoveRequestComponent _moveRequestComponent;
         private JumpRequestComponent _jumpRequestComponent;
-        private AttackRequestComponent _attackRequestComponent;
+        private PunchAttackRequestComponent _punchAttackRequestComponent;
+        private UppercutAttackRequestComponent _uppercutAttackRequestComponent;
 
         private void Awake()
         {
             _moveRequestComponent = _character.GetComponent<MoveRequestComponent>();
             _jumpRequestComponent = _character.GetComponent<JumpRequestComponent>();
-            _attackRequestComponent = _character.GetComponent<AttackRequestComponent>();
+            _punchAttackRequestComponent = _character.GetComponent<PunchAttackRequestComponent>();
+            _uppercutAttackRequestComponent = _character.GetComponent<UppercutAttackRequestComponent>();
         }
 
         private void Update()
@@ -33,7 +35,13 @@ namespace Game.Scripts.Systems
             if (Input.GetKey(KeyCode.Mouse0))
             {
                 //todo
-                _attackRequestComponent.Action();
+                _punchAttackRequestComponent.Action();
+            }
+
+            if (Input.GetKey(KeyCode.F))
+            {
+                //todo
+                _uppercutAttackRequestComponent.Action();
             }
         }
     }
