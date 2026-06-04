@@ -9,6 +9,7 @@ namespace Game.Scripts.GameObjects.Content.Character
     [RequireComponent(typeof(HealthComponent))]
     [RequireComponent(typeof(PunchAttackRequestComponent), typeof(BlowComponent))]
     [RequireComponent(typeof(UppercutAttackRequestComponent))]
+    [RequireComponent(typeof(TriggerCollidedTargetComponent))]
     public sealed class Hero : MonoBehaviour
     {
         [SerializeField] private Vector2 _punchForces = new(10f, 2f);
@@ -27,6 +28,7 @@ namespace Game.Scripts.GameObjects.Content.Character
         private PunchAttackRequestComponent _punchAttackRequestComponent;
         private UppercutAttackRequestComponent _uppercutAttackRequestComponent;
         private BlowComponent _blowComponent;
+        private TriggerCollidedTargetComponent _triggerCollidedTargetComponent;
 
         private void Awake()
         {
@@ -51,6 +53,7 @@ namespace Game.Scripts.GameObjects.Content.Character
             _uppercutAttackRequestComponent.SetAction(UppercutAttack);
             _uppercutAttackRequestComponent.SetCondition(UppercutAttackCondition);
             _blowComponent = GetComponent<BlowComponent>();
+            _triggerCollidedTargetComponent = GetComponent<TriggerCollidedTargetComponent>();
         }
 
         private void Move(Vector3 direction) => _moveTransformComponent.Move(direction);
@@ -62,11 +65,19 @@ namespace Game.Scripts.GameObjects.Content.Character
         private bool JumpCondition() => _groundedComponent.IsGrounded &&
                                         _healthComponent.IsAlive;
 
-        private void PunchAttack() => _blowComponent.Attack(_punchForces);
+        private void PunchAttack()
+        {
+            if (_triggerCollidedTargetComponent.TryGetTarget<ImpulseComponent>(out var impulseComponent))
+                _blowComponent.Attack(impulseComponent, _punchForces);
+        }
 
         private bool PunchAttackCondition() => _healthComponent.IsAlive;
 
-        private void UppercutAttack() => _blowComponent.Attack(_uppercutForces);
+        private void UppercutAttack()
+        {
+            if (_triggerCollidedTargetComponent.TryGetTarget<ImpulseComponent>(out var impulseComponent))
+                _blowComponent.Attack(impulseComponent, _uppercutForces);
+        }
 
         private bool UppercutAttackCondition() => _healthComponent.IsAlive;
     }

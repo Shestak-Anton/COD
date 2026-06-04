@@ -24,6 +24,8 @@ GameObject:
   - component: {fileID: 5480871899531306847}
   - component: {fileID: 5634531287835396603}
   - component: {fileID: 7029924836074367018}
+  - component: {fileID: 4486931209148400625}
+  - component: {fileID: 5249180855194992966}
   m_Layer: 9
   m_Name: Character
   m_TagString: Character
@@ -288,7 +290,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63d26c07d49e4625b88cd71373f29bc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponent
-  _trigger: {fileID: 8311225633371948360}
 --- !u!114 &5634531287835396603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,6 +318,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.UppercutAttackRequestComponent
   _delay: 0.15
   _cooldown: 0.35
+--- !u!114 &4486931209148400625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8e9c6873c214b3e9c13ab1f9fb92d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ExtraGravityComponent
+  _gravity: -7
+--- !u!114 &5249180855194992966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322474405303096178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ebb946a5c744c19614aa524f17a2df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.CollidedTargetComponent
+  _triggerComponent: {fileID: 8311225633371948360}
 --- !u!1 &3661016561165312903
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,6 +504,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
   _rigidbody: {fileID: 2743180993930163208}
+  _animationName: Death
+  _animator: {fileID: 5219259647563851570}
 --- !u!114 &6299817464091109954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,6 +531,7 @@ GameObject:
   - component: {fileID: 5562747507276943726}
   - component: {fileID: 8311225633371948360}
   - component: {fileID: 8825284000452929992}
+  - component: {fileID: 2413185888403126399}
   m_Layer: 0
   m_Name: <AttackPoint>
   m_TagString: Untagged
@@ -572,6 +602,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.29
+--- !u!114 &2413185888403126399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5819280079658823916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53bd3481cde748c6a96e2417a23b6532, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.TriggerComponent
 --- !u!1 &6597403233395073412
 GameObject:
   m_ObjectHideFlags: 0

@@ -38,7 +38,7 @@ namespace Game.Scripts.Systems
                 _punchAttackRequestComponent.Action();
             }
 
-            if (Input.GetKey(KeyCode.F))
+            if (Input.GetKey(KeyCode.Mouse1))
             {
                 //todo
                 _uppercutAttackRequestComponent.Action();

@@ -2,10 +2,8 @@ using UnityEngine;
 
 namespace Game
 {
-    public sealed class DeadComponentView : MonoBehaviour
+    public abstract class DeadComponentBase : MonoBehaviour
     {
-        [SerializeField] private Rigidbody2D _rigidbody;
-        
         private HealthComponent _healthComponent;
 
         private void Awake() => _healthComponent = GetComponentInParent<HealthComponent>();
@@ -14,6 +12,6 @@ namespace Game
 
         private void OnDisable() => _healthComponent.OnDied -= OnDead;
 
-        private void OnDead() => _rigidbody.simulated = false;
+        protected abstract void OnDead();
     }
 }
