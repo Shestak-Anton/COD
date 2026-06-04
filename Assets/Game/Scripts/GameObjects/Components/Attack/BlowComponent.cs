@@ -9,7 +9,7 @@ namespace Game.Attack
             if (target == null) return;
             var computeImpulse = ComputeImpulse(force);
             Debug.DrawRay(target.transform.position, computeImpulse, Color.green, 1f);
-            target.ApplyImpulse(computeImpulse);
+            target.ApplyImpulse(computeImpulse, transform.position);
         }
 
         private Vector2 ComputeImpulse(Vector2 force)

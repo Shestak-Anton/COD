@@ -315,6 +315,7 @@ GameObject:
   - component: {fileID: 2061278704937212490}
   - component: {fileID: 6433545204512460329}
   - component: {fileID: 6943701395696792912}
+  - component: {fileID: 5936449020471102319}
   m_Layer: 0
   m_Name: <View>
   m_TagString: Untagged
@@ -397,6 +398,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5c0ce319cc24d6288d7b7baf54561a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MoveComponentView
+  _animator: {fileID: 8580863070391731972}
+--- !u!114 &5936449020471102319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918590281638522552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4aed0f859f42f19b424842f32e784c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.DeadComponentView
+  _rigidbody: {fileID: 1948404990201771869}
+  _animationName: Death
   _animator: {fileID: 8580863070391731972}
 --- !u!1 &8708105963922309212
 GameObject:

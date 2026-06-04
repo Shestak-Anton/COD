@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Scripts.GameObjects.Content.Spider
 {
     [RequireComponent(typeof(GroundedComponent), typeof(ImpulseComponent), typeof(ExtraGravityComponent))]
-    [RequireComponent(typeof(AttackRequestComponent), typeof(CollisionAttackRequestComponent))]
+    [RequireComponent(typeof(AttackRequestComponent), typeof(CollisionAttackRequestComponent), typeof(BlowComponent))]
     [RequireComponent(typeof(HealthComponent), typeof(DamageDealerComponent))]
     [RequireComponent(typeof(MoveRequestComponent), typeof(MoveTransformComponent), typeof(PatrolComponent))]
     public sealed class Spider : MonoBehaviour
@@ -16,6 +16,7 @@ namespace Game.Scripts.GameObjects.Content.Spider
         private MoveTransformComponent _moveTransformComponent;
 
         private AttackRequestComponent _attackRequestComponent;
+        private BlowComponent _blowComponent;
         private HealthComponent _healthComponent;
         private DamageDealerComponent _damageDealerComponent;
         private GroundedComponent _groundedComponent;
@@ -23,13 +24,15 @@ namespace Game.Scripts.GameObjects.Content.Spider
         private void Awake()
         {
             _moveRequestComponent = GetComponent<MoveRequestComponent>();
-            _moveRequestComponent.SetCondition(MoveConditions);
+            _moveRequestComponent.SetCondition(ActiveConditions);
             _moveRequestComponent.SetAction(Move);
 
             _moveTransformComponent = GetComponent<MoveTransformComponent>();
 
             _attackRequestComponent = GetComponent<AttackRequestComponent>();
             _attackRequestComponent.SetAction(DealDamage);
+            _attackRequestComponent.SetCondition(ActiveConditions);
+            _blowComponent = GetComponent<BlowComponent>();
             
             _healthComponent = GetComponent<HealthComponent>();
             _damageDealerComponent = GetComponent<DamageDealerComponent>();
@@ -45,11 +48,11 @@ namespace Game.Scripts.GameObjects.Content.Spider
             
             if (target.TryGetComponent<ImpulseComponent>(out var impulseComponent))
             {
-                impulseComponent.ApplyImpulse(_punchForces);
+                _blowComponent.Attack(impulseComponent, _punchForces);
             }
         }
 
-        private bool MoveConditions() => _healthComponent.IsAlive && _groundedComponent.IsGrounded;
+        private bool ActiveConditions() => _healthComponent.IsAlive && _groundedComponent.IsGrounded;
         private void Move(Vector3 direction) => _moveTransformComponent.Move(direction);
     }
 }
