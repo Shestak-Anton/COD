@@ -13,6 +13,16 @@ GameObject:
   - component: {fileID: 1948404990201771869}
   - component: {fileID: 813020282347325881}
   - component: {fileID: 1567319486849995451}
+  - component: {fileID: 5623441938380243576}
+  - component: {fileID: 5291661454829041024}
+  - component: {fileID: 1209962896185408241}
+  - component: {fileID: 6719487314313956865}
+  - component: {fileID: 7783657712582834157}
+  - component: {fileID: 4697530782670079830}
+  - component: {fileID: 2861801845371339473}
+  - component: {fileID: 4684363864133329825}
+  - component: {fileID: 2118691638548925684}
+  - component: {fileID: 8836567025516286577}
   m_Layer: 8
   m_Name: GameObject
   m_TagString: Untagged
@@ -48,6 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 661eebda4a9d4e2f878f10fc93477fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Spider.Spider
+  _punchForces: {x: 10, y: 2}
 --- !u!50 &1948404990201771869
 Rigidbody2D:
   serializedVersion: 5
@@ -128,7 +139,139 @@ MonoBehaviour:
   _layerMask:
     serializedVersion: 2
     m_Bits: 8
-  _groundDistance: 0.3
+  _groundDistance: 0.4
+--- !u!114 &5623441938380243576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7246bdb0d9af44fa945f8bed8138ba95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.HealthComponent
+  _maxHealth: 1
+--- !u!114 &5291661454829041024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 610dfde035b14775924e42428e272da6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveRequestComponent
+  _delay: 0
+  _cooldown: 0
+--- !u!114 &1209962896185408241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b4c715012943db9fdf26735a9e7876, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveTransformComponent
+  _speed: 1
+--- !u!114 &6719487314313956865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d8f4a2c8b304ca2b6c276b61f9494d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.PatrolComponent
+  _pointA: {fileID: 330482538772977516}
+  _pointB: {fileID: 5737562046146701280}
+  _reachThreshold: 0.05
+--- !u!114 &7783657712582834157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a3e7e550d524bf094a26d727d4d16bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Trap.DamageDealerComponent
+  _damage: 1
+--- !u!114 &4697530782670079830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6fa1c89fb0848f8adaaf76fd8c01e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackRequestComponent
+  _delay: 0
+  _cooldown: 0.25
+--- !u!114 &2861801845371339473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3065419435a46faa5655720f45004a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ImpulseComponent
+  _rigidbody: {fileID: 1948404990201771869}
+--- !u!114 &4684363864133329825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16615f4fd9aa496686de7e8755045b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.CollisionComponent
+--- !u!114 &2118691638548925684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7abec4384bf24ff7b79500ad05c3c6ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.CollisionAttackRequestComponent
+--- !u!114 &8836567025516286577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473927760801157524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8e9c6873c214b3e9c13ab1f9fb92d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ExtraGravityComponent
+  _gravity: -7
 --- !u!1 &802556461432274881
 GameObject:
   m_ObjectHideFlags: 0
@@ -171,6 +314,7 @@ GameObject:
   - component: {fileID: 5755018170686827275}
   - component: {fileID: 2061278704937212490}
   - component: {fileID: 6433545204512460329}
+  - component: {fileID: 6943701395696792912}
   m_Layer: 0
   m_Name: <View>
   m_TagString: Untagged
@@ -240,6 +384,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9d0da12a244294a58d07823df4b469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GroundedComponentView
+  _animator: {fileID: 8580863070391731972}
+--- !u!114 &6943701395696792912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918590281638522552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c0ce319cc24d6288d7b7baf54561a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.MoveComponentView
   _animator: {fileID: 8580863070391731972}
 --- !u!1 &8708105963922309212
 GameObject:
