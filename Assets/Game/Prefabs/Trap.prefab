@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 4871468219984031335}
   - component: {fileID: 6106644278496194706}
   - component: {fileID: 2673933298352722528}
+  - component: {fileID: 8198607273795389944}
   m_Layer: 8
   m_Name: Trap
   m_TagString: Untagged
@@ -293,7 +294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackRequestComponent
   _delay: 0
-  _cooldown: 0
+  _cooldown: 0.45
 --- !u!114 &2673933298352722528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,3 +307,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7abec4384bf24ff7b79500ad05c3c6ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.CollisionAttackRequestComponent
+--- !u!114 &8198607273795389944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8940468643134046639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a3e7e550d524bf094a26d727d4d16bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Trap.DamageDealerComponent
+  _damage: 1
