@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Health.Dead
 {
     public sealed class DeadComponentView : DeadComponentBase
     {

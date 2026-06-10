@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Common
 {
     public abstract class RequestComponentBase : MonoBehaviour
     {

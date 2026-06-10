@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Move
 {
     [RequireComponent(typeof(JumpRequestComponent), typeof(CollisionComponent))]
     public sealed class CollisionJumpRequestComponent : MonoBehaviour

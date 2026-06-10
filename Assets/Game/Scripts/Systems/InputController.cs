@@ -1,4 +1,5 @@
-using Game.Attack;
+using Game.Scripts.GameObjects.Components.Attack;
+using Game.Scripts.GameObjects.Components.Move;
 using UnityEngine;
 
 namespace Game.Scripts.Systems
@@ -27,22 +28,13 @@ namespace Game.Scripts.Systems
                 _moveRequestComponent.Action(direction.normalized);
 
             if (Input.GetKey(KeyCode.Space))
-            {
-                //todo
                 _jumpRequestComponent.Action(Vector3.up);
-            }
 
             if (Input.GetKey(KeyCode.Mouse0))
-            {
-                //todo
                 _punchAttackRequestComponent.Action();
-            }
 
             if (Input.GetKey(KeyCode.Mouse1))
-            {
-                //todo
                 _uppercutAttackRequestComponent.Action();
-            }
         }
     }
 }

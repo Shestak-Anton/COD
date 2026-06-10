@@ -1,4 +1,4 @@
-namespace Game.Attack
+namespace Game.Scripts.GameObjects.Components.Attack.View
 {
     public sealed class UppercutAttackComponentView : BaseAttackComponentView<UppercutAttackRequestComponent>
     {

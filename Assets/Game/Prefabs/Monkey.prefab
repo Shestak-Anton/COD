@@ -28,6 +28,7 @@ GameObject:
   - component: {fileID: 9109865612479874443}
   - component: {fileID: 9094352481676672560}
   - component: {fileID: 188447432998174295}
+  - component: {fileID: 2373948812247952499}
   m_Layer: 8
   m_Name: Monkey
   m_TagString: Untagged
@@ -136,7 +137,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b2573fefc724e0e9dea64551047b697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Monkey.Monkey
-  _punchForces: {x: 20, y: 2}
 --- !u!114 &7704025486788235799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,6 +371,19 @@ MonoBehaviour:
   _distance: 6.07
   _targetTag: Character
   _color: {r: 0, g: 0.31117535, b: 1, a: 1}
+--- !u!114 &2373948812247952499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2084178272520813888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 849ecc2a953e4e8b98a3b59e3d56d402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Monkey.MeleeAttackComponent
+  _force: {x: 20, y: 2}
 --- !u!1 &3667686093434619927
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
-namespace Game.Attack
+namespace Game.Scripts.GameObjects.Components.Attack
 {
     [RequireComponent(typeof(AttackRequestComponent), typeof(CollisionComponent))]
     public sealed class CollisionAttackRequestComponent : MonoBehaviour

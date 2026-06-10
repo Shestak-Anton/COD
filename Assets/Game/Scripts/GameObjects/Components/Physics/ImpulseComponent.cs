@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Physics
 {
     public sealed class ImpulseComponent : MonoBehaviour
     {

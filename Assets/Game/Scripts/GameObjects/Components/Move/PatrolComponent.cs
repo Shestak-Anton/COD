@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Move
 {
     [RequireComponent(typeof(MoveRequestComponent))]
     public class PatrolComponent : MonoBehaviour

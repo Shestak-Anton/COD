@@ -1,26 +1,28 @@
-using Game.Attack;
-using Game.Scripts.GameObjects.Content.Trap;
+using Game.Scripts.GameObjects.Components.Attack;
+using Game.Scripts.GameObjects.Components.Damage;
+using Game.Scripts.GameObjects.Components.Ground;
+using Game.Scripts.GameObjects.Components.Health;
+using Game.Scripts.GameObjects.Components.Move;
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
 namespace Game.Scripts.GameObjects.Content.Snake
 {
     [RequireComponent(typeof(MoveRequestComponent), typeof(MoveTransformComponent))]
-    [RequireComponent(typeof(HealthComponent), typeof(DamageDealerComponent))]
-    [RequireComponent(typeof(GroundedComponent))]
+    [RequireComponent(typeof(HealthComponent))]
+    [RequireComponent(typeof(GroundedComponent), typeof(ImpulseComponent))]
     [RequireComponent(typeof(FollowerComponent))]
-    [RequireComponent(typeof(AttackRequestComponent), typeof(CollisionAttackRequestComponent), typeof(BlowComponent))]
+    [RequireComponent(typeof(AttackRequestComponent), typeof(CollisionAttackRequestComponent))]
+    [RequireComponent(typeof(MeleeAttackComponent))]
     public sealed class Snake : MonoBehaviour
     {
-        [SerializeField] private Vector2 _punchForces = new(3f, 10f);
-
         private MoveTransformComponent _moveTransformComponent;
         private MoveRequestComponent _moveRequestComponent;
 
         private HealthComponent _healthComponent;
-        private DamageDealerComponent _damageDealerComponent;
 
+        private MeleeAttackComponent _meleeAttackComponent;
         private AttackRequestComponent _attackRequestComponent;
-        private BlowComponent _blowComponent;
 
         private void Awake()
         {
@@ -29,24 +31,14 @@ namespace Game.Scripts.GameObjects.Content.Snake
             _moveRequestComponent.SetAction(Move);
             _moveRequestComponent.SetCondition(MoveCondition);
 
+            _meleeAttackComponent = GetComponent<MeleeAttackComponent>();
             _healthComponent = GetComponent<HealthComponent>();
-            _damageDealerComponent = GetComponent<DamageDealerComponent>();
-
             _attackRequestComponent = GetComponent<AttackRequestComponent>();
-            _attackRequestComponent.SetAction(DealDamage);
-            _blowComponent = GetComponent<BlowComponent>();
+            _attackRequestComponent.SetAction(_meleeAttackComponent.Attack);
         }
 
         private void Move(Vector3 direction) => _moveTransformComponent.Move(direction);
 
         private bool MoveCondition() => _healthComponent.IsAlive;
-
-        private void DealDamage(GameObject target)
-        {
-            if (target.TryGetComponent<HealthComponent>(out var healthComponent))
-                _damageDealerComponent.Deal(healthComponent);
-            if (target.TryGetComponent<ImpulseComponent>(out var impulseComponent))
-                _blowComponent.Attack(impulseComponent, _punchForces);
-        }
     }
 }

@@ -1,4 +1,7 @@
-using Game.Attack;
+using Game.Scripts.GameObjects.Components.Attack;
+using Game.Scripts.GameObjects.Components.Damage;
+using Game.Scripts.GameObjects.Components.Health;
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
 namespace Game.Scripts.GameObjects.Content.Trap

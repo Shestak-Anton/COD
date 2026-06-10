@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Sirenix.OdinInspector;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Ground
 {
     [Serializable]
     public sealed class GroundedComponent : MonoBehaviour

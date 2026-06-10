@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Health;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Damage
 {
     public sealed class TakeDamageComponentView : MonoBehaviour
     {

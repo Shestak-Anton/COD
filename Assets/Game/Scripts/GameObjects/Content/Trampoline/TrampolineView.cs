@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using DG.Tweening;
+using Game.Scripts.GameObjects.Components.Physics;
 
 namespace Game
 {

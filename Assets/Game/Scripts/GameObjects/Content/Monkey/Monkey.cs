@@ -1,20 +1,24 @@
-using Game.Attack;
-using Game.Scripts.GameObjects.Content.Trap;
+using Game.Scripts.GameObjects.Components.Attack;
+using Game.Scripts.GameObjects.Components.Damage;
+using Game.Scripts.GameObjects.Components.Gravity;
+using Game.Scripts.GameObjects.Components.Ground;
+using Game.Scripts.GameObjects.Components.Health;
+using Game.Scripts.GameObjects.Components.Look;
+using Game.Scripts.GameObjects.Components.Move;
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
 namespace Game.Scripts.GameObjects.Content.Monkey
 {
     [RequireComponent(typeof(HealthComponent))]
     [RequireComponent(typeof(CollisionAttackRequestComponent))]
-    [RequireComponent(typeof(DamageDealerComponent), typeof(AttackRequestComponent))]
+    [RequireComponent(typeof(MeleeAttackComponent), typeof(AttackRequestComponent))]
     [RequireComponent(typeof(JumpRequestComponent), typeof(JumpComponent), typeof(CollisionJumpRequestComponent))]
-    [RequireComponent(typeof(ImpulseComponent), typeof(BlowComponent))]
+    [RequireComponent(typeof(ImpulseComponent))]
     [RequireComponent(typeof(GroundedComponent), typeof(ExtraGravityComponent))]
     [RequireComponent(typeof(LookDistancedTargetComponent))]
     public sealed class Monkey : MonoBehaviour
     {
-        [SerializeField] private Vector2 _punchForces = new(20f, 2f);
-
         private JumpRequestComponent _jumpRequestComponent;
         private JumpComponent _jumpComponent;
 
@@ -22,8 +26,7 @@ namespace Game.Scripts.GameObjects.Content.Monkey
         private GroundedComponent _groundedComponent;
 
         private AttackRequestComponent _attackRequestComponent;
-        private DamageDealerComponent _damageDealerComponent;
-        private BlowComponent _blowComponent;
+        private MeleeAttackComponent _meleeAttackComponent;
 
         private void Awake()
         {
@@ -35,11 +38,10 @@ namespace Game.Scripts.GameObjects.Content.Monkey
             _healthComponent = GetComponent<HealthComponent>();
             _groundedComponent = GetComponent<GroundedComponent>();
 
+            _meleeAttackComponent = GetComponent<MeleeAttackComponent>();
             _attackRequestComponent = GetComponent<AttackRequestComponent>();
-            _attackRequestComponent.SetAction(DealDamage);
+            _attackRequestComponent.SetAction(_meleeAttackComponent.Attack);
             _attackRequestComponent.SetCondition(ActiveConditions);
-            _damageDealerComponent = GetComponent<DamageDealerComponent>();
-            _blowComponent = GetComponent<BlowComponent>();
         }
 
         private bool JumpCondition() => _healthComponent.IsAlive && _groundedComponent.IsGrounded;
@@ -48,17 +50,6 @@ namespace Game.Scripts.GameObjects.Content.Monkey
 
         private bool ActiveConditions() => _healthComponent.IsAlive;
 
-        private void DealDamage(GameObject target)
-        {
-            // if (target.TryGetComponent<HealthComponent>(out var healthComponent))
-            // {
-            //     _damageDealerComponent.Deal(healthComponent);
-            // }
-
-            if (target.TryGetComponent<ImpulseComponent>(out var impulseComponent))
-            {
-                _blowComponent.Attack(impulseComponent, _punchForces);
-            }
-        }
+        
     }
 }

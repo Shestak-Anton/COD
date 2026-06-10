@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Look;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Move
 {
     [RequireComponent(typeof(LookComponent))]
     public sealed class LookToMoveComponentView : MonoBehaviour

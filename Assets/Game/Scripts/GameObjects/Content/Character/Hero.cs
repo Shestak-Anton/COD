@@ -1,4 +1,8 @@
-using Game.Attack;
+using Game.Scripts.GameObjects.Components.Attack;
+using Game.Scripts.GameObjects.Components.Ground;
+using Game.Scripts.GameObjects.Components.Health;
+using Game.Scripts.GameObjects.Components.Move;
+using Game.Scripts.GameObjects.Components.Physics;
 using UnityEngine;
 
 namespace Game.Scripts.GameObjects.Content.Character

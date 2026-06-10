@@ -1,7 +1,7 @@
-using Game.Attack;
+using Game.Scripts.GameObjects.Components.Attack;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Physics
 {
     public sealed class BlowOnCollisionComponent : MonoBehaviour
     {

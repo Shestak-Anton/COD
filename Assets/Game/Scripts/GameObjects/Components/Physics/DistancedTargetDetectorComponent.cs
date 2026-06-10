@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Physics
 {
     [RequireComponent(typeof(CircleCollider2D))]
     public sealed class DistancedTargetDetectorComponent : MonoBehaviour

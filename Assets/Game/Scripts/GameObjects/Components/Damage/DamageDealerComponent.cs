@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Health;
 using UnityEngine;
 
-namespace Game.Scripts.GameObjects.Content.Trap
+namespace Game.Scripts.GameObjects.Components.Damage
 {
     public sealed class DamageDealerComponent : MonoBehaviour
     {

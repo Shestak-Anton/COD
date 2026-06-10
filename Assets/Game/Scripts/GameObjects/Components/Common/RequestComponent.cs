@@ -1,6 +1,6 @@
 using System;
 
-namespace Game
+namespace Game.Scripts.GameObjects.Components.Common
 {
 
     public abstract class RequestComponent : RequestComponentBase

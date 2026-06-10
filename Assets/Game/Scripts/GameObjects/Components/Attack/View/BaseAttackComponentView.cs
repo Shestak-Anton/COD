@@ -1,6 +1,7 @@
+using Game.Scripts.GameObjects.Components.Common;
 using UnityEngine;
 
-namespace Game.Attack
+namespace Game.Scripts.GameObjects.Components.Attack.View
 {
     public abstract class BaseAttackComponentView<T> : MonoBehaviour where T : RequestComponent
     {
