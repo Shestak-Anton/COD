@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a3e7e550d524bf094a26d727d4d16bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Content.Trap.DamageDealerComponent
-  _damage: 10
+  _damage: 0
 --- !u!114 &5921633056643381187
 MonoBehaviour:
   m_ObjectHideFlags: 0

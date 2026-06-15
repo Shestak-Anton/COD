@@ -479,6 +479,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.AttackComponentView
   _animator: {fileID: 5219259647563851570}
   _particleSystem: {fileID: 6138593199860099477}
+  _audioSource: {fileID: 8589338179893557342}
+  _clip: {fileID: 8300000, guid: a2fb8d4706a16468592a6e50aa24de65, type: 3}
 --- !u!114 &2251442529085424818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -520,6 +522,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Attack.UppercutAttackComponentView
   _animator: {fileID: 5219259647563851570}
   _particleSystem: {fileID: 7825429286214371121}
+  _audioSource: {fileID: 8589338179893557342}
+  _clip: {fileID: 8300000, guid: 3dbd84c2bfae847229cd1013f68c0da7, type: 3}
 --- !u!1 &5819280079658823916
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,6 +718,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6728835229273575409}
   - component: {fileID: 8589338179893557342}
+  - component: {fileID: 4107826643418452185}
   m_Layer: 9
   m_Name: <Audio>
   m_TagString: Untagged
@@ -833,6 +838,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4107826643418452185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7686709480564681426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850262a8fe974f01bcf340333243671a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GameObjects.Components.Move.JumpView
+  _audioSource: {fileID: 8589338179893557342}
+  _clip: {fileID: 8300000, guid: 4a3d24c7a7d02497a9aa7b0018822e35, type: 3}
 --- !u!1 &8626922346249888469
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,8 @@ namespace Game.Scripts.GameObjects.Components.Attack.View
 
         [SerializeField] private Animator _animator;
         [SerializeField] private ParticleSystem _particleSystem;
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _clip;
 
         private T _requestComponent;
 
@@ -22,6 +24,8 @@ namespace Game.Scripts.GameObjects.Components.Attack.View
         {
             _animator.SetTrigger(AnimationId);
             _particleSystem.Play();
+            if (_audioSource != null)
+                _audioSource.PlayOneShot(_clip);
         }
 
         protected abstract string AnimationName();
